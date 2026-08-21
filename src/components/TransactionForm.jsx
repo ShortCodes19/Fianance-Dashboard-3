@@ -1,8 +1,8 @@
-import React, { useState } from "react";
+import { useState } from "react";
 
 const TransactionForm = ({ onAdd }) => {
   const [inputs, setInputs] = useState({
-    descriptions: "",
+    description: "",
     amount: "",
     type: "",
     category: "",
@@ -19,10 +19,18 @@ const TransactionForm = ({ onAdd }) => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (!descriptions || !amount || !type || !category || !date) return;
+    if (
+      !inputs.description ||
+      !inputs.amount ||
+      !inputs.type ||
+      !inputs.category ||
+      !inputs.date
+    ) {
+      return;
+    }
     onAdd(inputs);
     setInputs({
-      descriptions: "",
+      description: "",
       amount: "",
       type: "",
       category: "",
@@ -41,8 +49,8 @@ const TransactionForm = ({ onAdd }) => {
         >
           <input
             type="text"
-            name="descriptions"
-            value={inputs.descriptions}
+            name="description"
+            value={inputs.description}
             onChange={handleChange}
             placeholder="Enter Description"
             className="w-full rounded-xl border border-slate-700 bg-slate-800 px-3.5 py-3 text-sm text-white outline-none placeholder:text-slate-500 focus:border-e-mist-400 focus:ring-4 focus:ring-emerald-400/10"
@@ -99,6 +107,14 @@ const TransactionForm = ({ onAdd }) => {
             <option value="bills">Bills</option>
             <option value="other">Other</option>
           </select>
+
+          <input
+            type="date"
+            name="date"
+            value={inputs.date}
+            onChange={handleChange}
+            className="w-full rounded-xl border border-slate-700 bg-slate-800 px-3.5 py-3 text-sm text-white outline-none focus:border-emerald-400 focus:ring-4 focus:ring-emerald-400/10"
+          />
 
           <button
             type="submit"
