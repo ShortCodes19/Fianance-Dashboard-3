@@ -15,6 +15,14 @@ const Summary = ({ transactions }) => {
     const amount = Number(item.amount);
     return item.type === "expense" ? expense + amount : expense;
   }, 0);
+
+  const balanceColor =
+    totalBalance > 0
+      ? "text-emerald-400"
+      : totalBalance < 0
+        ? "text-rose-400"
+        : "text-slate-300";
+
   return (
     <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
       <div className="relative overflow-hidden rounded-3xl bg-slate-900 p-6 text-white shadow-xl shadow-slate-900/15">
@@ -29,7 +37,7 @@ const Summary = ({ transactions }) => {
           </span>
         </div>
         <span
-          className={`relative mt-2 block text-3xl font-bold tracking-tight ${totalBalance >= 0 ? "text-green-400" : "text-rose-400"}`}
+          className={`relative mt-2 block text-3xl font-bold tracking-tight ${balanceColor}`}
         >
           $ {totalBalance.toFixed(2)}
         </span>
@@ -37,9 +45,7 @@ const Summary = ({ transactions }) => {
 
       <div className="rounded-3xl border bg-emerald-50 border-emerald-100 p-6">
         <div className="flex justify-between">
-          <p className="text-sm font-medium text-emerald-800/70">
-            Total Income
-          </p>
+          <p className="text-sm font-medium text-emerald-400">Total Income</p>
           <span className=" grid size-9 place-items-center rounded-xl bg-emerald-100/60 text-emerald-600">
             ↙
           </span>
