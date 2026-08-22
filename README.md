@@ -9,6 +9,7 @@ A simple personal finance dashboard for recording income and expenses. It provid
 - Delete transactions
 - View total income, total expenses, and current balance
 - Balance color states: green for a positive balance, red for a negative balance, and gray when the balance is zero
+- Sorting; sort the transactions via different category filters, Newest/oldest and hight.lowest.
 - Persist transactions in the browser with `localStorage`
 - Responsive interface styled with Tailwind CSS
 
@@ -58,9 +59,9 @@ Transactions are stored only in the current browser's `localStorage` under the k
 
 ## Available scripts
 
-| Command | Purpose |
-| --- | --- |
-| `npm run dev` | Start the development server with hot reload. |
-| `npm run build` | Create a production build. |
-| `npm run preview` | Serve the production build locally. |
-| `npm run lint` | Run ESLint checks. |
+| Command           | Purpose                                       |
+| ----------------- | --------------------------------------------- |
+| `npm run dev`     | Start the development server with hot reload. |
+| `npm run build`   | Create a production build.                    |
+| `npm run preview` | Serve the production build locally.           |
+| `npm run lint`    | Run ESLint checks.                            |
