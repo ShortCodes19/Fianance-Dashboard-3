@@ -1,16 +1,66 @@
-# React + Vite
+# Finance Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A simple personal finance dashboard for recording income and expenses. It provides an at-a-glance view of your total balance, income, expenses, and transaction history.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Add income and expense transactions with a description, amount, category, and date
+- Edit existing transactions; the form populates with the selected transaction's details
+- Delete transactions
+- View total income, total expenses, and current balance
+- Balance color states: green for a positive balance, red for a negative balance, and gray when the balance is zero
+- Persist transactions in the browser with `localStorage`
+- Responsive interface styled with Tailwind CSS
 
-## React Compiler
+## Tech stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React 19
+- Vite
+- Tailwind CSS
 
-## Expanding the ESLint configuration
+## Getting started
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### Prerequisites
+
+Install [Node.js](https://nodejs.org/) 18 or newer.
+
+### Installation
+
+```bash
+npm install
+```
+
+### Run locally
+
+```bash
+npm run dev
+```
+
+Vite prints the local URL to open in your browser (typically `http://localhost:5173`).
+
+### Create a production build
+
+```bash
+npm run build
+```
+
+The optimized build is generated in `dist/`.
+
+### Preview the production build
+
+```bash
+npm run preview
+```
+
+## Data storage
+
+Transactions are stored only in the current browser's `localStorage` under the key `transactions`. Clearing browser site data will remove them.
+
+## Available scripts
+
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start the development server with hot reload. |
+| `npm run build` | Create a production build. |
+| `npm run preview` | Serve the production build locally. |
+| `npm run lint` | Run ESLint checks. |
