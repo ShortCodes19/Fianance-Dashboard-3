@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 const TransactionForm = ({
   onAdd,
@@ -13,6 +13,16 @@ const TransactionForm = ({
     category: editingTransaction?.category ?? "",
     date: editingTransaction?.date ?? "",
   });
+
+  useEffect(() => {
+    setInputs({
+      description: editingTransaction?.description ?? "",
+      amount: editingTransaction?.amount ?? "",
+      type: editingTransaction?.type ?? "",
+      category: editingTransaction?.category ?? "",
+      date: editingTransaction?.date ?? "",
+    });
+  }, [editingTransaction]);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
