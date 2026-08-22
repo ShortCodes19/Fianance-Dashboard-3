@@ -1,6 +1,6 @@
 import TransactionItem from "./TransactionItem";
 
-const TransactionList = ({ transactions, onDelete }) => {
+const TransactionList = ({ transactions, onDelete, onEdit }) => {
   return (
     <ul className="mt-3 divide-y divide-slate-100">
       {transactions.length === 0 ? (
@@ -23,6 +23,7 @@ const TransactionList = ({ transactions, onDelete }) => {
             key={transaction.id}
             transaction={transaction}
             onDelete={onDelete}
+            onEdit={onEdit}
           />
         ))
       )}

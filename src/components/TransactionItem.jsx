@@ -3,8 +3,8 @@ const TransactionItem = ({ transaction, onDelete, onEdit }) => {
   const date = new Date(`${transaction.date}T00:00:00`).toLocaleDateString(
     undefined,
     {
-      month: "short",
       day: "numeric",
+      month: "short",
       year: "numeric",
     },
   );
@@ -17,7 +17,7 @@ const TransactionItem = ({ transaction, onDelete, onEdit }) => {
         {isIncome ? "↙" : "↗"}
       </div>
       <div className="min-w-0 flex-1">
-        <h3 className="truncate font-semibold text-slate-800">
+        <h3 className="truncate font-semibold text-slate-300 capitalize">
           {transaction.description}
         </h3>
         <p className="mt-0.5 text-xs font-medium capitalize text-slate-400">
